@@ -1,0 +1,4 @@
+name: dynamic_delta_vega_hedge
+rebalance_frequency: monthly
+ridge: 1.0e-12
+retrain_times: []

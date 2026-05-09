@@ -1,0 +1,6 @@
+name: parallel_delta_hedge
+rebalance_frequency: monthly
+bump:
+  type: parallel_zero_rate
+  size: 0.0001
+retrain_times: []

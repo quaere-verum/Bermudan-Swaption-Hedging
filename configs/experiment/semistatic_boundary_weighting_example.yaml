@@ -1,0 +1,21 @@
+defaults:
+  - paper_bermudan_benchmark
+  - _self_
+
+experiment_name: semistatic_boundary_weighting_example
+
+strategy:
+  training:
+    validation_fraction: 0.2
+    boundary_weighting:
+      enabled: true
+      lambda_boundary: 5.0
+      eta_boundary: 1000000.0
+      max_weight: 20.0
+      normalize: true
+      lambda_boundary_by_stage: null
+      eta_boundary_by_stage: null
+
+# Suggested Hydra sweep values:
+# strategy.training.boundary_weighting.lambda_boundary=1.0,2.0,5.0,10.0
+# strategy.training.boundary_weighting.eta_boundary=250000.0,500000.0,1000000.0,2000000.0

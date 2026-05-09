@@ -1,0 +1,16 @@
+defaults:
+  - outer_model: deterministic_curve
+  - _self_
+
+outer_artifacts:
+  mode: load_or_generate
+  directory: null
+
+logging:
+  export_market_states: true
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/hydra/generate_outer_artifacts/${outer_model.name}/${outer_model.scenario_id}/${now:%Y-%m-%d_%H-%M-%S}

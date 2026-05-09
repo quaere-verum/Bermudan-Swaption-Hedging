@@ -1,0 +1,19 @@
+|   exercise_time | exercise_region_label   | boundary_bucket   |   path_count |   mean_loss_mm |   es95_loss_mm |   tail_member_rate_pct |   mean_abs_boundary_distance_mm |
+|----------------:|:------------------------|:------------------|-------------:|---------------:|---------------:|-----------------------:|--------------------------------:|
+|               1 | continuation            | close             |          127 |           3.42 |          20.35 |                   7.09 |                            0.09 |
+|               1 | continuation            | far               |          111 |           2.18 |          24.44 |                   4.5  |                            0.84 |
+|               1 | continuation            | middle            |          125 |           5.33 |          26.78 |                  15.2  |                            0.26 |
+|               1 | exercise                | close             |          103 |           2.14 |          15.76 |                   5.83 |                            0.09 |
+|               1 | exercise                | far               |          176 |          -0.13 |           1.91 |                   0    |                            0.65 |
+|               1 | exercise                | middle            |          126 |           1.22 |          10.71 |                   0    |                            0.28 |
+|               2 | continuation            | close             |           33 |           0.28 |           1.96 |                   0    |                            0.09 |
+|               2 | continuation            | far               |           37 |           1.76 |           4.02 |                   0    |                            0.68 |
+|               2 | continuation            | middle            |           54 |           0.22 |           1.82 |                   0    |                            0.27 |
+|               2 | exercise                | close             |           18 |           0.09 |           0.45 |                   0    |                            0.07 |
+|               2 | exercise                | far               |            1 |           0.33 |           0.33 |                   0    |                            0.45 |
+|               2 | exercise                | middle            |            5 |           0.29 |           0.52 |                   0    |                            0.25 |
+|               3 | continuation            | close             |           31 |           1.73 |           3.73 |                   0    |                            0.09 |
+|               3 | continuation            | far               |            1 |           1.1  |           1.1  |                   0    |                            0.61 |
+|               3 | continuation            | middle            |           15 |           1.88 |           4.14 |                   0    |                            0.23 |
+|               3 | exercise                | close             |            2 |           1.32 |           1.46 |                   0    |                            0.01 |
+|               4 | exercise                | close             |           11 |           2.73 |           4.14 |                   0    |                            0    |

@@ -1,0 +1,85 @@
+defaults:
+  - /outer_model: hull_white_1f
+  - /inner_model: hull_white_1f
+  - /strategy: delta_hedge
+  - _self_
+
+experiment_name: hw1f_swaption_delta_hedge
+
+outer_artifacts:
+  mode: load_or_generate
+  directory: outputs/outer_artifacts/${..outer_model.name}/${..outer_model.scenario_id}
+
+outer_model:
+  scenario_id: european_delta_hedge
+  n_paths: 10000
+  seed: 123
+  times:
+    start: 0.0
+    end: 1.0
+    dt: 0.08333333333333333
+  curve_node_times: [0.25, 0.5, 1.0, 2.0, 5.0, 10.0]
+  initial_zero_rates: [0.03, 0.03, 0.03, 0.03, 0.03, 0.03]
+  mean_reversion: 0.01
+  volatility: 0.01
+
+inner_model:
+  mean_reversion: 0.01
+  volatility: 0.01
+  initial_curve_node_times: [0.25, 0.5, 1.0, 2.0, 5.0, 10.0]
+  initial_zero_rates: [0.03, 0.03, 0.03, 0.03, 0.03, 0.03]
+  bumping:
+    reuse_random_streams: true
+    simulation_paths_per_scenario: 0
+    rate_shocks:
+      parallel:
+        size: 0.0001
+      key_rate:
+        nodes: null
+        size: 0.0001
+    vol_shocks:
+      buckets: []
+
+target:
+  type: european_swaption
+  instrument_id: target_swaption
+  expiry_time: 1.0
+  option_type: payer
+  settlement: cash
+  underlying_swap:
+    type: vanilla_swap
+    instrument_id: target_underlying_swap
+    effective_time: 1.0
+    maturity_time: 5.0
+    fixed_rate: 0.03
+    notional: 100000000.0
+    payment_frequency: 1.0
+    payer: true
+
+hedge_instruments:
+  - type: vanilla_swap
+    instrument_id: hedge_forward_start_swap
+    effective_time: 1.0
+    maturity_time: 5.0
+    fixed_rate: 0.03
+    notional: 100000000.0
+    payment_frequency: 1.0
+    payer: true
+
+strategy:
+  rebalance_frequency: monthly
+  bump:
+    type: parallel_zero_rate
+    size: 0.0001
+  retrain_times: []
+
+accounting:
+  target_position: short
+  transaction_cost:
+    type: proportional
+    rate: 0.0001
+  logging_level: 1
+
+outputs:
+  directory: outputs/runs/hw1f_swaption_delta_hedge
+  save_plots: false

@@ -1,0 +1,7 @@
+name: static_hedge
+mode: delta
+rebalance_frequency: every_time
+bump:
+  type: parallel_zero_rate
+  size: 0.0001
+retrain_times: []

@@ -1,0 +1,26 @@
+name: paper_semi_static_residual_delta
+rebalance_frequency: weekly
+retrain_times: []
+ridge: 1.0e-10
+bump:
+  type: parallel_zero_rate
+  size: 0.0001
+training:
+  hidden_nodes: 64
+  training_paths: 20000
+  seed: 123
+  learning_rate: 0.0002
+  batch_size: 32
+  n_epochs: 300
+  hedge_bond_maturities: [5.0]
+  validation_fraction: 0.0
+  boundary_weighting:
+    enabled: false
+    lambda_boundary: 5.0
+    eta_boundary: 1000000.0
+    max_weight: 20.0
+    normalize: true
+    lambda_boundary_by_stage: null
+    eta_boundary_by_stage: null
+  instrument_universe:
+    name: vanilla_bond_option

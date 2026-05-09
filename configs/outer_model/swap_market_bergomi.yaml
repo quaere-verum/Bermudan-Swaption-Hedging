@@ -1,0 +1,53 @@
+name: swap_market_bergomi
+scenario_id: base_case_smbm
+n_paths: 10000
+seed: 123
+times:
+  start: 0.0
+  end: 5.0
+  dt: 0.08333333333333333
+curve_node_times: [0.25, 0.5, 1.0, 2.0, 3.0, 4.0, 5.0, 10.0]
+initial_zero_rates: [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03]
+measure: physical
+
+# Coterminal swaps run from each expiry to terminal_maturity. SMBM v1 expects
+# these expiries plus the terminal maturity to form the fixed-leg payment grid.
+coterminal_expiries: [1.0, 2.0, 3.0, 4.0]
+terminal_maturity: 5.0
+payment_frequency: 1.0
+
+# Physical normal swap-rate Bergomi-style dynamics.
+initial_variances: [0.0001, 0.0001, 0.0001, 0.0001]
+vol_of_vol: [0.8, 0.8, 0.8, 0.8]
+variance_mean_reversion: [1.0, 1.0, 1.0, 1.0]
+rate_vol_scales: [1.0, 1.0, 1.0, 1.0]
+rate_correlation_decay: 4.0
+variance_correlation_decay: 4.0
+rate_variance_correlation: -0.4
+variance_floor: 1.0e-10
+physical_drift:
+  rate_mean_reversion: [0.0, 0.0, 0.0, 0.0]
+  long_run_swap_rates: null
+  swap_rate_drift: [0.0, 0.0, 0.0, 0.0]
+  variance_factor_drift: [0.0, 0.0, 0.0, 0.0]
+calibration:
+  fit_initial_variances: false
+  initial_variance_method: configured
+
+# Hard rate bounds are disabled by default because clipping state variables can
+# distort the simulated physical distribution.
+apply_rate_bounds: false
+rate_floor: -0.05
+rate_cap: 0.25
+
+# Compatibility curve adapter. Raw coterminal SMBM rates remain canonical; this
+# adapter only builds the arbitrage-free zero curve consumed by generic pricers.
+curve_adapter:
+  method: positive_discount_fit
+  smoothness_weight: 0.0
+  fail_on_basis_above: null
+
+# Compatibility surface for existing Bachelier analytical pricers.
+swaption_cube:
+  type: constant_normal
+  normal_vol: 0.01

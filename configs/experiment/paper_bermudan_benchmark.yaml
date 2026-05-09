@@ -1,0 +1,70 @@
+defaults:
+  - /outer_model: hull_white_1f
+  - /inner_model: hull_white_1f
+  - /strategy: paper_semi_static_bond_option
+  - _self_
+
+experiment_name: paper_bermudan_benchmark
+
+outer_artifacts:
+  mode: load_or_generate
+  directory: outputs/outer_artifacts/${..outer_model.name}/${..outer_model.scenario_id}
+
+outer_model:
+  scenario_id: base_case
+  n_paths: 10000
+  seed: 123
+  times:
+    start: 0.0
+    end: 5.0
+    dt: 0.08333333333333333
+  curve_node_times: [0.25, 0.5, 1.0, 2.0, 5.0, 10.0]
+  initial_zero_rates: [0.03, 0.03, 0.03, 0.03, 0.03, 0.03]
+  mean_reversion: 0.01
+  volatility: 0.01
+
+inner_model:
+  mean_reversion: 0.01
+  volatility: 0.01
+  initial_curve_node_times: [0.25, 0.5, 1.0, 2.0, 5.0, 10.0]
+  initial_zero_rates: [0.03, 0.03, 0.03, 0.03, 0.03, 0.03]
+
+target:
+  type: bermudan_swaption
+  instrument_id: target_bermudan
+  exercise_times: [1.0, 2.0, 3.0, 4.0]
+  option_type: receiver
+  underlying_swap:
+    type: vanilla_swap
+    instrument_id: target_underlying_swap
+    effective_time: 1.0
+    maturity_time: 5.0
+    fixed_rate: 0.03045453395351685
+    notional: 100000000.0
+    payment_frequency: 1.0
+    payer: false
+
+hedge_instruments: []
+
+strategy:
+  rebalance_frequency: every_time
+  retrain_times: []
+  training:
+    hidden_nodes: 64
+    training_paths: 20000
+    seed: 123
+    learning_rate: 0.0002
+    batch_size: 32
+    n_epochs: 300
+    hedge_bond_maturities: [5.0]
+
+accounting:
+  target_position: short
+  transaction_cost:
+    type: proportional
+    rate: 0.0
+  logging_level: 1
+
+outputs:
+  directory: null
+  save_plots: true

@@ -1,0 +1,17 @@
+name: bachelier_swaption_cube
+pricing_priority: [analytical, tree, monte_carlo]
+allow_monte_carlo_fallback: false
+bumping:
+  reuse_random_streams: true
+  simulation_paths_per_scenario: 0
+  rate_shocks:
+    parallel:
+      size: 0.0001
+    key_rate:
+      nodes: null
+      size: 0.0001
+  vol_shocks:
+    buckets:
+      - expiry: 1.0
+        tenor: 4.0
+        size: 0.0001

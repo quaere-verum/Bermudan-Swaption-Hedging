@@ -1,0 +1,12 @@
+defaults:
+  - experiment: paper_bermudan_benchmark
+  - _self_
+
+logging:
+  export_market_states: true
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/hydra/run_experiment/${experiment.experiment_name}/${now:%Y-%m-%d_%H-%M-%S}

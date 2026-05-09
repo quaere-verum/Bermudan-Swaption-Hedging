@@ -1,0 +1,4 @@
+case,label,inner_model,outer_model,n_seeds,median_es95_loss_mm,p10_es95_loss_mm,p90_es95_loss_mm,median_rmse_mm
+hw_inner_hw_outer,HW inner / HW outer,HW 1F,HW 1F,1,7.699940539775042,7.699940539775042,7.699940539775042,3.0877240695645285
+hw_inner_smbm_outer,HW inner / SMBM outer,HW 1F,SMBM,1,19.975006710569236,19.975006710569236,19.975006710569236,5.758803810847484
+high_vol_inner_smbm_outer,High-vol HW inner / SMBM outer,High-vol HW 1F,SMBM,1,26.06064358519604,26.06064358519604,26.06064358519604,7.80943909723349

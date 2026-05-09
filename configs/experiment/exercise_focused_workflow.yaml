@@ -1,0 +1,44 @@
+defaults:
+  - /outer_model: hull_white_1f
+  - /inner_model: hull_white_1f
+  - /strategy: paper_semi_static_bond_option
+  - _self_
+
+experiment_name: exercise_focused_workflow
+workflow: exercise_focused_residual_diagnostics
+
+outer_artifacts:
+  mode: load_or_generate
+  directory: outputs/outer_artifacts/${..outer_model.name}/${..outer_model.scenario_id}
+
+exercise_diagnostics:
+  outputs:
+    exercise_timing_summary: exercise_timing_summary.parquet
+    boundary_region_residual_summary: boundary_region_residual_summary.parquet
+    date_bucket_tail_summary: date_bucket_tail_summary.parquet
+
+target:
+  type: bermudan_swaption
+  instrument_id: target_bermudan
+  exercise_times: [1.0, 2.0, 3.0, 4.0]
+  option_type: receiver
+  underlying_swap:
+    type: vanilla_swap
+    instrument_id: target_underlying_swap
+    effective_time: 1.0
+    maturity_time: 5.0
+    fixed_rate: 0.03045453395351685
+    notional: 100000000.0
+    payment_frequency: 1.0
+    payer: false
+
+hedge_instruments: []
+
+accounting:
+  target_position: short
+  transaction_cost: {type: proportional, rate: 0.0}
+  logging_level: 1
+
+outputs:
+  directory: outputs/runs/${experiment_name}
+  save_plots: true

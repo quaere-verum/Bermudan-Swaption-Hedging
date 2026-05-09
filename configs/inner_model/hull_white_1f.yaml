@@ -1,0 +1,24 @@
+name: hull_white_1f
+pricing_priority: [analytical, tree, monte_carlo]
+allow_monte_carlo_fallback: false
+mean_reversion: 0.01
+volatility: 0.01
+initial_curve_node_times: [0.25, 0.5, 1.0, 2.0, 5.0, 10.0]
+initial_zero_rates: [0.03, 0.03, 0.03, 0.03, 0.03, 0.03]
+bumping:
+  reuse_random_streams: true
+  simulation_paths_per_scenario: 0
+  rate_shocks:
+    parallel:
+      size: 0.0001
+    key_rate:
+      nodes: null
+      size: 0.0001
+  vol_shocks:
+    buckets: []
+tree:
+  enabled: true
+  substeps_between_events: 2
+  max_stddevs: 6.0
+  max_nodes_per_time: 201
+  cache_enabled: true

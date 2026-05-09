@@ -1,0 +1,5 @@
+factor_set,n_observations,variance_reduction_pct,condition_number,effective_rank
+level_slope_curvature,12288,26.240516064144927,724.1779889592303,1.249298430569963
+level,12288,25.08751008962885,1.0,1.0
+slope,12288,23.750146990525955,1.0,1.0
+curvature,12288,11.997950323324014,1.0,1.0
